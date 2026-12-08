@@ -168,6 +168,19 @@
         }
     }
 
+    :global(html.reduce-motion) {
+        .logo-container {
+            --transition-duration: 0ms !important;
+        }
+
+        .logo-initials {
+            display: none;
+        }
+        .logo-full {
+            max-width: 100px;
+        }
+    }
+
     .settings-container {
         margin-left: auto;
         margin-right: 1em;

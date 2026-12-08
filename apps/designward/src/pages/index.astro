@@ -126,10 +126,18 @@ import Layout from '@layouts/Layout.astro';
 			a:last-child {
 				--a-delay: 600ms;
 			}
+
+			@media (prefers-reduced-motion: reduce) {
+				animation: unset;
+				transate: 0;
+			}
 		}
 	}
 	section.definition {
 		--initial-animation-delay: 2400ms;
+		@media (prefers-reduced-motion: reduce) {
+			--inittial-animation-delay: 0ms;
+		}
 
 		max-width: 800px;
 
@@ -140,6 +148,9 @@ import Layout from '@layouts/Layout.astro';
 		}
 		&.short-delay {
 			--initial-animation-delay: 200ms;
+			@media (prefers-reduced-motion: reduce) {
+				--inittial-animation-delay: 0ms;
+			}
 		}
 		
 		hgroup {
@@ -172,13 +183,20 @@ import Layout from '@layouts/Layout.astro';
 	:global(html.reduce-motion) section.hero {
 		--fly-in-value: 0;
 	}
+
+	:global(html.reduce-motion) .links a {
+		animation: unset;
+		animation-duration: 0ms !important;
+		animation-delay: 0ms !important;
+		translate: 0 !important;
+	}
 	:global(html.reduce-motion) section.headline h1.hero span.logo-text {
 		max-width: unset;
 		animation: none;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		section {
-			--initial-animation-delay: 200ms !important;
+			--initial-animation-delay: 0s !important;
 		}
 
 		section.hero {
