@@ -1,11 +1,11 @@
 <script lang="ts">
     import { onMount } from "svelte";
-  import type { HTMLAnchorAttributes } from "svelte/elements";
+    import type { HTMLAnchorAttributes } from "svelte/elements";
 
     interface props extends HTMLAnchorAttributes {};
     const { children, href, title, ...rest }: props = $props();
 
-    const isExternal = href?.includes('https');
+    const isExternal = $derived(href?.includes('https'));
 
     let element: HTMLAnchorElement;
     onMount(() => {
