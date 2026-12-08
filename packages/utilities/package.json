@@ -1,0 +1,21 @@
+{
+  "name": "@dw/utilities",
+  "version": "0.0.1",
+  "description": "Utilities package",
+  "exports": {
+    "./misc": {
+      "types": "./src/lib/misc.d.ts",
+      "default": "./src/lib/misc.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "keywords": [],
+  "packageManager": "pnpm@10.18.2",
+  "devDependencies": {
+    "@oslojs/crypto": "^1.0.1",
+    "@oslojs/encoding": "^1.1.0",
+    "@types/node": "^26.1.1"
+  }
+}

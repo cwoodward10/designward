@@ -1,0 +1,24 @@
+{
+  "name": "dw",
+  "version": "0.0.1",
+  "description": "designward monorepo for various blogging sites",
+  "type": "module",
+  "scripts": {
+    "dev:designward": "pnpm --filter designward dev",
+    "build:ui": "pnpm --filter designward build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.67.0",
+    "@typescript-eslint/parser": "^8.67.0",
+    "eslint": "^9.39.5",
+    "prettier": "^3.9.6"
+  }
+}
