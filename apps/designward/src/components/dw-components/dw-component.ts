@@ -39,8 +39,8 @@ export class DwWebComponent extends HTMLElement {
  * in that it will expect to have children
  */
 export class DwHtmlWebComponent extends DwWebComponent {
-    initialized: boolean;
-    _observer: MutationObserver;
+    initialized: boolean = false;
+    _observer: MutationObserver | undefined = undefined;
 
     constructor(options?: {
         shadowRootFallback?: string

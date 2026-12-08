@@ -1,4 +1,5 @@
-import { z, defineCollection, reference } from 'astro:content';
+import { z } from 'astro/zod';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 export const NoteState = ['concept', 'under construction', 'operational'] as const;

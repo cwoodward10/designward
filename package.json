@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev:designward": "pnpm --filter designward dev",
-    "build:ui": "pnpm --filter designward build",
+    "build:designward": "pnpm --filter designward build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

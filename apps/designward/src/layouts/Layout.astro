@@ -13,13 +13,9 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<script>
-
-</script>
-
 <!doctype html>
 <html lang="en">
-	<Head {title} />
+	<Head title={title} />
 	<body>
 		<TheHeader client:load />
 		<slot />

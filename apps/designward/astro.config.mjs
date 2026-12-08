@@ -1,3 +1,5 @@
+import { fileURLToPath, URL } from 'node:url';
+
 import { defineConfig } from 'astro/config';
 import { visualizer } from "rollup-plugin-visualizer";
 
@@ -19,6 +21,12 @@ export default defineConfig({
     plugins: [visualizer({
         emitFile: true,
         filename: "stats.html",
-    })]
+    })],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@assets': fileURLToPath(new URL('./src/assets', import.meta.url)), // for sass (for nows)
+      },
+    },
   }
 });

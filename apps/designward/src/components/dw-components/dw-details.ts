@@ -12,13 +12,13 @@ class AnimationController {
     _summary: HTMLElement | null;
     _content: HTMLElement | null;
 
-    _isClosing: boolean;
-    _isOpening: boolean;
+    _isClosing: boolean = false;
+    _isOpening: boolean = false;
 
-    _openHeight: number;
-    _closedHeight: number;
+    _openHeight: number = 100;
+    _closedHeight: number = 0;
 
-    _animation: Animation | null;
+    _animation: Animation | null = null;
 
     _options: AnimationOptions;
 
@@ -190,7 +190,7 @@ export class DwDetails extends DwHtmlWebComponent {
     static ComponentName  = 'dw-details';
     static observedAttributes = [PROP_ANIMATE, PROP_DURATION, PROP_EASING];
 
-    details: HTMLDetailsElement | null;
+    details: HTMLDetailsElement | null = null;
 
     animation: AnimationController | null = null;
 
@@ -225,7 +225,7 @@ export class DwDetails extends DwHtmlWebComponent {
         }
     }
 
-    attributeChangedCallback(name: string, oldValue: any, newValue: any) {
+    attributeChangedCallback(name: string, newValue: any) {
         if (!this.initialized) {
             return;
         }
