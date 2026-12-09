@@ -6,6 +6,8 @@
   "scripts": {
     "dev:designward": "pnpm --filter designward dev",
     "build:designward": "pnpm --filter designward build",
+    "dev:toward": "pnpm --filter toward dev",
+    "build:toward": "pnpm --filter toward build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
