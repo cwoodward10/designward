@@ -109,13 +109,14 @@
         }
     }
 
-    .logo-container {
+    a.logo-container {
         display: flex;
         align-items: center;
         gap: 0.1em;
 
         height: 2rem;
         color: var(--color-text);
+        background: none;
 
         font-size: 24px;
         line-height: 100%;
@@ -152,7 +153,7 @@
             max-width: 32px;
         }
 
-        &::after {
+        &:after {
             content: none;
         }
 
