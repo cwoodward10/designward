@@ -1,0 +1,152 @@
+:root {
+	/** Fixed heights */
+	--height-header: 72px;
+
+	/** FONTS */
+	--font-title: var(--font-nunito), sans-serif;
+	--font-body: var(--font-nunito), serif;
+	--font-accent: var(--font-lora), serif;
+	--font-mono: 'Space Mono', monospace;
+
+	/** COLORS */
+	--color-black: #333333;
+	--color-white: #fff;
+
+	--color-gray-dark: #1f1e1e;
+	--color-gray: #d0d0d0;
+	--color-gray-light: #eee;
+	--color-gray-extralight: color-mix(in srgb, var(--color-gray-light), var(--color-white) 40%);
+
+	--color-gray-50perc: color-mix(in srgb, var(--color-gray-light) 50%, transparent 100%);
+	--color-gray-25perc: color-mix(in srgb, var(--color-gray-light) 25%, transparent 100%);
+
+	
+	--color-primary: #384733;
+	--color-secondary: #261C17;
+	--color-tertiary: #B4C5E4;
+	--color-offcolor: #DE6449;
+	--color-error: #bd0035;
+	
+	--color-surface: var(--color-white);
+	--color-background: var(--color-gray-extralight);
+
+	--color-text: var(--color-secondary);
+
+	--color-placeholder: #b9b0c2;
+
+	/** FONT PROPS */
+	font-size: 16px;
+	line-height: 140%;
+	--font-weight: 400;
+
+	--step--2: clamp(0.6944rem, 0.6513rem + 0.1919vw, 0.8rem);
+	--step--1: clamp(0.8333rem, 0.7652rem + 0.303vw, 1rem);
+	--step-0: clamp(1rem, 0.8977rem + 0.4545vw, 1.25rem); /** 16px - 20px */
+	--step-1: clamp(1.2rem, 1.0517rem + 0.6591vw, 1.5625rem);
+	--step-2: clamp(1.44rem, 1.2301rem + 0.933vw, 1.9531rem);
+	--step-3: clamp(1.728rem, 1.4362rem + 1.2971vw, 2.4414rem);
+	--step-4: clamp(2.0736rem, 1.6734rem + 1.7785vw, 3.0518rem);
+	--step-5: clamp(2.4883rem, 1.9457rem + 2.4116vw, 3.8147rem);
+
+	/** SHADOWS */
+	--shadow-small: 1px 2px 0px color-mix(in srgb, var(--color-black), transparent 90%);
+	--shadow-standard: 3px 3px 5px color-mix(in srgb, var(--color-black), transparent 90%);
+}
+
+body {
+	--app-background-color: var(--color-background);
+	background-color: var(--app-background-color);
+	color: var(--color-text);
+	display: flex;
+	flex-direction: column;
+	font-family: var(--font-body, sans-serif);
+	font-optical-sizing: auto;
+	font-weight: 400;
+	font-style: normal;
+	font-variation-settings: 'wdth' 100;
+	min-height: 100vh;
+}
+
+h1,
+.style-h1,
+h2,
+.style-h2,
+h3,
+.style-h3 h4,
+.style-h4,
+h5,
+h6 {
+	font-family: var(--font-title, sans-serif);
+	text-wrap: auto;
+
+	@supports (text-wrap: pretty) {
+		text-wrap: pretty;
+	}
+}
+
+h1.hero,
+.style-h1.hero {
+	font-family: var(--font-accent);
+	font-size: var(--step-5);
+	font-weight: 500;
+	line-height: 110%;
+}
+h1,
+.style-h1 {
+	font-size: var(--step-4);
+	font-weight: 500;
+	line-height: 110%;
+}
+h2,
+.style-h2 {
+	font-size: var(--step-3);
+	font-weight: 500;
+	line-height: 110%;
+}
+h3,
+.style-h3 {
+	font-size: var(--step-2);
+	font-weight: 500;
+	line-height: 110%;
+}
+h4,
+.style-h4 {
+	font-size: var(--step-0);
+	font-weight: 600;
+	line-height: 120%;
+}
+
+:is(p, span).xl {
+	font-size: var(--step-1);
+	line-height: 135%;
+}
+p {
+	font-size: var(--step-0);
+	font-weight: var(--font-weight);
+	line-height: 140%;
+}
+:is(p, a, span).small {
+	font-size: var(--step--1);
+}
+:is(p, a, span).x-small {
+	font-size: var(--step--2);
+}
+
+:is(p, span).font-label,
+label {
+	font-family: var(--font-mono);
+	font-size: var(--step--2);
+	letter-spacing: 0.05em;
+	line-height: 110%;
+}
+
+button,
+input[type='submit'] {
+	border: 1px solid var(--color-black);
+	border-radius: 0.25rem;
+	padding: 0.25rem 0.5rem;
+}
+
+input {
+	color: var(--color-text);
+}

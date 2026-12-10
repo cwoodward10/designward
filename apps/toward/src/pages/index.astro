@@ -1,26 +1,17 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<hgroup>
-				<h1>Toward</h1>
-				<p>A spin off site from <a href="https://www.designward.io" target="_blank">Designward</a> exploring what I'm working toward next.</p>
-			</hgroup>
-			<p>
-				This page is under construction. There will be stuff sooner rather than later. I promise!
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<BaseLayout>
+  <hgroup>
+    <h1 class="hero">Toward</h1>
+    <p>
+      A spin off site from{" "}
+      <a href="https://www.designward.io" target="_blank">
+        Designward
+      </a>{" "}
+      exploring what I'm working toward next.
+    </p>
+  </hgroup>
+  <p>This page is under construction. There will be stuff sooner rather than later. I promise!</p>
+</BaseLayout>

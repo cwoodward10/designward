@@ -1,0 +1,59 @@
+* {
+	box-sizing: border-box;
+}
+
+:is(html, body) {
+	margin: 0;
+	padding: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6, p, span, a) {
+	margin: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+	color: inherit;
+	font-family: inherit;
+}
+
+:is(p, span, button) {
+	color: inherit;
+	font-family: inherit;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+	-webkit-tap-highlight-color: transparent;
+	cursor: pointer;
+
+	&:hover,
+	&:active,
+	&:focus {
+		text-decoration: none;
+		outline: none;
+	}
+}
+
+:is(button, input[type='submit']) {
+	background-color: inherit;
+	border: none;
+	cursor: pointer;
+	font-size: inherit;
+
+	&:active {
+		background-color: #ececec;
+	}
+}
+
+:is(ul, ol) {
+	padding-left: 0;
+	margin: 0;
+}
+
+dialog {
+	padding: 0;
+	margin: 0;
+	max-width: unset;
+	top: unset;
+}
