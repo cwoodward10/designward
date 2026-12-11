@@ -13,9 +13,9 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
     <BaseHead title={title} description={description} />
     <slot name="header" />
   </head>
-  <body class="toward-body">
+  <body>
     <Header />
-    <main class="toward-body__main">
+    <main>
       <slot />
     </main>
     <Footer />
@@ -23,7 +23,21 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
 </html>
 
 <style>
-  main.toward-body__main {
+  body {
+    container-name: --toward-body;
+    container-type: inline-size;
+  }
+
+  main {
+    container-name: --toward-main;
+    container-type: inline-size;
+    margin: auto;
+    max-width: calc(100vw - 2 * var(--gutter-small));
     min-height: 100vh;
+    width: 100%;
+
+    @media screen and (min-width: 600px) {
+      max-width: calc(100vw - 2 * var(--gutter-standard));
+    }
   }
 </style>

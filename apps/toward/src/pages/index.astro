@@ -3,15 +3,96 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout>
-  <hgroup>
-    <h1 class="hero">Toward</h1>
-    <p>
-      A spin off site from{" "}
-      <a href="https://www.designward.io" target="_blank">
-        Designward
-      </a>{" "}
-      exploring what I'm working toward next.
-    </p>
-  </hgroup>
-  <p>This page is under construction. There will be stuff sooner rather than later. I promise!</p>
+  <article>
+    <section>
+      <hgroup class="hero-header">
+        <h1 class="hero">Toward...</h1>
+        <p class="style-h3 text-pretty">
+          <em>An aspirational project seeking a sense of intentionality in my future work</em>
+        </p>
+      </hgroup>
+      <p class="style-h3 text-pretty">
+        Rather than continuing to drift with current of time, letting the inertia of a career guide me, Toward is a
+        project seeking a more intentional approach. It attempts to balance curated interests with unguided exploration.
+      </p>
+      <div class="links">
+        <a class="arrow">Ongoing projects</a>
+        <a class="arrow">Writings & musings</a>
+      </div>
+    </section>
+    <section>
+      <h2>Why this project?</h2>
+      <p>
+        I never really meant to get into design engineering, not in the general sense anyways. Or, well, I intentionally
+        chose it from the standpoint that I wanted to test myself at a "big tech" company like Square after my time at
+        EvolveLAB. I stayed in the industry with Rocket because the work was fun and interesting - it provided
+        opportunities to interactive experiences to build and complex problems to solve - and the lifestyle and
+        compensation was better than I could get in architecture. Now, half a decade on, I'm wondering if this path has
+        run its course.
+      </p>
+      <p>
+        What's changed? LLMs have completely shifted the landscape of the tech (and tech-adjacent) corporate work
+        cultures for the worse, imo. The sense of significance and accomplishment that I used to find in my design
+        engineering work have eroded as cognition has been off-loaded to AI. And AI has more fully exposed the rotten
+        core of what large corporations really care about. In short, I'm fairly disillusioned with life as a big company
+        design engineer where life has become more about optimizing for a technology rather than creating quality
+        products and experiences.
+      </p>
+      <p>
+        I still enjoy technology and software development. Coding is fun! Creating technological and/or computational
+        solutions is fun! But I'm stepping back to first principles. I want to find a path forward where technology is a
+        means to support a larger end rather than end in-and-of itself as this "AI-native" movement has become. I got
+        into, for example, technology as a means to improve my architectural & urban designs, explore solutions spaces
+        that might otherwise not have been possible with technology. That is the sort of path that I am seeking to find
+        again.
+      </p>
+    </section>
+  </article>
 </BaseLayout>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 8rem;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .hero-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  @container --toward-main (min-width: 700px) {
+    section {
+      gap: 2rem;
+    }
+
+    .hero-header {
+      gap: 0.5rem;
+    }
+  }
+
+  section:has(.hero) {
+    margin-top: 4rem;
+  }
+
+  section:nth-child(2) {
+    gap: 1.5rem;
+    max-width: 800px;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+</style>
