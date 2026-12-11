@@ -1,6 +1,10 @@
 :root {
 	/** Fixed heights */
-	--height-header: 72px;
+	--height-header: 60px;
+
+	@media screen and (min-width: 600px) {
+		--height-header: 72px;
+	}
 
 	/** FONTS */
 	--font-title: var(--font-nunito), sans-serif;
