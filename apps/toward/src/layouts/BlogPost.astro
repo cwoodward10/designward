@@ -12,8 +12,8 @@ type Props = CollectionEntry<"blog">["data"];
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
-  <article>
+<BaseLayout title={title} description={description} hideHeader={true}>
+  <article id="blog-post__layout-article">
     <div class="hero-image">{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}</div>
     <div class="prose">
       <div class="title">
@@ -33,14 +33,29 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
   </article>
 </BaseLayout>
 
-<style>
-  article {
+<style is:global>
+  article#blog-post__layout-article {
     margin: auto;
-    width: 800px;
-  }
+    max-width: 800px;
+    width: 100%;
 
-  img {
-    max-width: 100%;
-    object-fit: cover;
+    img {
+      max-width: var(--content-max-width);
+      object-fit: cover;
+    }
+
+    @container --toward-main (min-width: 800px) {
+      img {
+        --max-width: calc(100vw - 2rem);
+        --offset-left: calc(-1 * (min(attr(width px), var(--max-width)) - 800px) / 2);
+        max-width: var(--max-width);
+        translate: var(--offset-left) 0;
+
+        &::after {
+          content: "";
+          height: inherit;
+        }
+      }
+    }
   }
 </style>
