@@ -29,5 +29,9 @@ const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueO
   ul {
     margin: auto;
     width: fit-content;
+
+    & > li {
+      display: block;
+    }
   }
 </style>
