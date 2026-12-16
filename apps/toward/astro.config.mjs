@@ -28,4 +28,7 @@ export default defineConfig({
 			fallbacks: ['serif'],
 		},
 	],
+	image: {
+		responsiveStyles: true
+	}
 });
