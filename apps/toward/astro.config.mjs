@@ -17,7 +17,7 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.google(),
-			name: 'Nunito',
+			name: 'Nunito Sans',
 			cssVariable: '--font-nunito',
 			fallbacks: ['sans-serif'],
 		},
