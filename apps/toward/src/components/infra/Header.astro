@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE } from "../consts";
+import { SITE_TITLE } from "../../consts";
 import HeaderLink from "./HeaderLink.astro";
 
 const { hideHeader = false } = Astro.props;
@@ -58,6 +58,7 @@ const { hideHeader = false } = Astro.props;
     position: sticky;
     top: 0;
     transition: translate 200ms ease-in-out;
+    z-index: 10;
 
     &.toward-header--shadow {
       box-shadow: var(--shadow-standard);

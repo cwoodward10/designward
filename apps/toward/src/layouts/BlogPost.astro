@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
+import BaseHead from "../components/infra/BaseHead.astro";
+import Footer from "../components/infra/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
-import Header from "../components/Header.astro";
+import Header from "../components/infra/Header.astro";
 import BaseLayout from "./BaseLayout.astro";
 
 type Props = CollectionEntry<"blog">["data"];
@@ -14,20 +14,19 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 
 <BaseLayout title={title} description={description} hideHeader={true}>
   <article id="blog-post__layout-article">
+    <hgroup class="blog-post__title">
+      <div class="blog-post__title-date">
+        <FormattedDate date={pubDate} />
+        {updatedDate && (
+          <div class="last-updated-on">
+            Last updated on <FormattedDate date={updatedDate} />
+          </div>
+        )}
+      </div>
+      <h1>{title}</h1>
+    </hgroup>
     <div class="blog-post__hero-image">{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}</div>
     <div class="blog-post__prose">
-      <div class="blog-post__title">
-        <div class="blog-post__title-date">
-          <FormattedDate date={pubDate} />
-          {updatedDate && (
-            <div class="last-updated-on">
-              Last updated on <FormattedDate date={updatedDate} />
-            </div>
-          )}
-        </div>
-        <h1>{title}</h1>
-        <hr />
-      </div>
       <slot />
     </div>
   </article>
@@ -35,14 +34,60 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 
 <style is:global>
   article#blog-post__layout-article {
+    --content-width: 844px;
     display: flex;
     flex-direction: column;
     gap: 1rem;
     margin: 3rem auto;
-    max-width: 800px;
+    max-width: var(--content-width);
     width: 100%;
 
+    .blog-post__prose {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      :is(h1, h2, h3, h4) {
+        display: block;
+      }
+
+      :is(h1, h2) {
+        font-size: var(--step-2);
+        border-bottom: 1px solid var(--color-gray);
+        padding: 1.5rem 0 0.75rem;
+      }
+
+      h1 {
+        font-weight: 700;
+      }
+
+      h2 {
+        font-weight: 500;
+      }
+
+      h3 {
+        font-size: var(--step-1);
+        font-weight: 600;
+      }
+
+      p {
+        line-height: 140%;
+      }
+
+      blockquote {
+        border-left: 3px solid var(--color-gray);
+        margin: 0.5rem 0;
+        padding-left: 1.25rem;
+        font-style: italic;
+
+        p {
+          font-size: var(--step-1);
+        }
+      }
+    }
+
     img {
+      border-radius: 0.25rem;
       max-width: var(--content-max-width);
       object-fit: cover;
     }
@@ -50,7 +95,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
     @container --toward-main (min-width: 800px) {
       img {
         --max-width: calc(100vw - 2rem);
-        --offset-left: calc(-1 * (min(attr(width px), var(--max-width)) - 800px) / 2);
+        --offset-left: calc(-1 * (min(attr(width px), var(--max-width)) - var(--content-width)) / 2);
         max-width: var(--max-width);
         translate: var(--offset-left) 0;
 
