@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 import FormattedDate from "../../components/FormattedDate.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection("writing")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const contentMaxWidth = 844;
 ---
@@ -17,21 +17,24 @@ const contentMaxWidth = 844;
     <section>
       <ul>
         {posts.map((post) => (
-          <li class="blog-list-item">
-            <a href={`/blog/${post.id}/`}>
+          <li>
+            <a href={`/writing/${post.id}/`} class="blog-list-item">
               {post.data.heroImage && (
                 <Image
                   class="blog-list-item__image"
+                  height="300"
                   width={contentMaxWidth}
                   layout="constrained"
                   src={post.data.heroImage}
                   alt={`${post.data.title} - ${post.data.heroAlt}`}
                 />
               )}
-              <h2 class="blog-list-item__title style-h4">{post.data.title}</h2>
-              <p class="blog-list-item__date">
-                <FormattedDate date={post.data.pubDate} />
-              </p>
+              <div class="blog-list-item__content">
+                <p class="blog-list-item__date">
+                  <FormattedDate date={post.data.pubDate} />
+                </p>
+                <h2 class="blog-list-item__title style-h4">{post.data.title}</h2>
+              </div>
             </a>
           </li>
         ))}
@@ -60,6 +63,13 @@ const contentMaxWidth = 844;
     }
   }
 
-  .blog-list-item__image {
+  .blog-list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .blog-list-item__date {
+    font-size: var(--step--2);
   }
 </style>
