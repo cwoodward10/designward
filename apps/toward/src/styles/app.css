@@ -87,6 +87,30 @@ body {
   min-height: 100vh;
 }
 
+:is(p, span, a).xl {
+  font-size: var(--step-1);
+  line-height: 135%;
+}
+:is(p, a) {
+  font-size: var(--step-0);
+  font-weight: var(--font-weight);
+  line-height: 140%;
+}
+:is(p, a, span).small {
+  font-size: var(--step--1);
+}
+:is(p, a, span).x-small {
+  font-size: var(--step--2);
+}
+
+:is(p, span).font-label,
+label {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.05em;
+  line-height: 110%;
+}
+
 h1,
 .style-h1,
 h2,
@@ -109,55 +133,31 @@ h1.hero,
   font-family: var(--font-accent);
   font-size: var(--step-5);
   font-weight: 500;
-  line-height: 110%;
+  line-height: 115%;
 }
 h1,
 .style-h1 {
   font-size: var(--step-4);
   font-weight: 500;
-  line-height: 110%;
+  line-height: 115%;
 }
 h2,
 .style-h2 {
   font-size: var(--step-3);
   font-weight: 500;
-  line-height: 110%;
+  line-height: 120%;
 }
 h3,
 .style-h3 {
   font-size: var(--step-2);
   font-weight: 500;
-  line-height: 110%;
+  line-height: 120%;
 }
 h4,
 .style-h4 {
   font-size: var(--step-0);
   font-weight: 600;
   line-height: 120%;
-}
-
-:is(p, span).xl {
-  font-size: var(--step-1);
-  line-height: 135%;
-}
-:is(p, a, span) {
-  font-size: var(--step-0);
-  font-weight: var(--font-weight);
-  line-height: 140%;
-}
-:is(p, a, span).small {
-  font-size: var(--step--1);
-}
-:is(p, a, span).x-small {
-  font-size: var(--step--2);
-}
-
-:is(p, span).font-label,
-label {
-  font-family: var(--font-mono);
-  font-size: var(--step--2);
-  letter-spacing: 0.05em;
-  line-height: 110%;
 }
 
 button,
@@ -181,15 +181,14 @@ a {
 }
 
 a.arrow {
-  display: inline-flex;
   align-items: center;
-
-  font-size: var(--step-0);
-  font-family: var(--font-title);
-  color: var(--color-text);
-  background: none;
-
   animation: none;
+  background: none;
+  color: var(--color-text);
+  display: inline-flex;
+  font-family: var(--font-title);
+  text-decoration: none;
+  width: fit-content;
 
   &::before {
     content: none;
@@ -221,7 +220,7 @@ a.arrow {
   }
 
   &:hover {
-    color: var(--color-secondary);
+    color: var(--color-primary);
 
     &::after {
       background: transparent;
