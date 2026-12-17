@@ -5,40 +5,61 @@ import FormattedDate from "../../components/FormattedDate.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const contentMaxWidth = 844;
 ---
 
 <BaseLayout>
-  <section>
-    <ul>
-      {posts.map((post) => (
-        <li>
-          <a href={`/blog/${post.id}/`}>
-            {post.data.heroImage && (
-              <Image
-                width={720}
-                height={360}
-                src={post.data.heroImage}
-                alt={`${post.data.title} - ${post.data.heroAlt}`}
-              />
-            )}
-            <h4 class="title">{post.data.title}</h4>
-            <p class="date">
-              <FormattedDate date={post.data.pubDate} />
-            </p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <div class="blog-base" style={`--width: ${contentMaxWidth}px;`}>
+    <hgroup>
+      <h1>Writings & Musings</h1>
+    </hgroup>
+    <section>
+      <ul>
+        {posts.map((post) => (
+          <li class="blog-list-item">
+            <a href={`/blog/${post.id}/`}>
+              {post.data.heroImage && (
+                <Image
+                  class="blog-list-item__image"
+                  width={contentMaxWidth}
+                  layout="constrained"
+                  src={post.data.heroImage}
+                  alt={`${post.data.title} - ${post.data.heroAlt}`}
+                />
+              )}
+              <h2 class="blog-list-item__title style-h4">{post.data.title}</h2>
+              <p class="blog-list-item__date">
+                <FormattedDate date={post.data.pubDate} />
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  ul {
+  .blog-base {
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--gap-standard));
     margin: auto;
-    width: fit-content;
+    padding-top: var(--hero-top-gap);
+    width: var(--width, fit-content);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-standard);
 
     & > li {
       display: block;
     }
+  }
+
+  .blog-list-item__image {
   }
 </style>

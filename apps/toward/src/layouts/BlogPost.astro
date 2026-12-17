@@ -113,7 +113,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 
     @container --toward-main (min-width: 800px) {
       img {
-        --max-width: calc(100vw - 2rem);
+        --max-width: var(--content-max-width);
         --offset-left: calc(-1 * (min(attr(width px), var(--max-width)) - var(--content-width)) / 2);
         max-width: var(--max-width);
         translate: var(--offset-left) 0;

@@ -1,9 +1,13 @@
 :root {
   /** Fixed heights */
   --height-header: 60px;
+  --hero-top-gap: 2.5rem;
+  --content-max-width: calc(100vw - 2 * var(--gutter-small));
 
   @media screen and (min-width: 600px) {
     --height-header: 72px;
+    --hero-top-gap: 4rem;
+    --content-max-width: calc(100vw - 2 * var(--gutter-standard));
   }
 
   /** FONTS */
@@ -55,9 +59,15 @@
   --shadow-small: 1px 2px 0px color-mix(in srgb, var(--color-black), transparent 90%);
   --shadow-standard: 3px 3px 5px color-mix(in srgb, var(--color-black), transparent 90%);
 
-  /** PADDING */
+  /** PADDING & GAP */
   --gutter-standard: 2rem;
   --gutter-small: 1rem;
+
+  --gap-standard: 1rem;
+
+  @media screen and (min-width: 600px) {
+    --gap-standard: 1.25rem;
+  }
 }
 
 html {
@@ -236,10 +246,18 @@ html.reduce-motion a.arrow:hover::after {
 }
 
 img {
-  animation: gradient-shift 15s ease infinite;
-  background: linear-gradient(-45deg, var(--color-tertiary), var(--color-white));
-  background-size: 400% 400%;
+  animation: gradient-shift 8s ease infinite;
+  background: linear-gradient(
+    -45deg,
+    var(--color-tertiary),
+    var(--color-white),
+    var(--color-tertiary),
+    var(--color-white)
+  );
+  background-size: 200% 200%;
   border-radius: 0.25rem;
+  max-width: var(--content-max-width);
+  object-fit: cover;
 }
 
 @keyframes gradient-shift {
