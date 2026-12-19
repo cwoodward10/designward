@@ -130,7 +130,7 @@
         }
         #two {
             scale: 1 1;
-            width: 95;
+            width: 95%;
             translate: -50% -50%;
             transition: scale;
             transition-duration: var(--ham-transition-duration);
