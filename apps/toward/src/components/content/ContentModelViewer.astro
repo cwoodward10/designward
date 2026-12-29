@@ -1,0 +1,51 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  poster?: string;
+}
+
+const { src, alt, poster } = Astro.props;
+---
+
+<script>
+  import "@google/model-viewer";
+</script>
+
+<div class="model-viewer__container">
+  <model-viewer
+    class="model-viewer"
+    style={{ width: "100%", height: "var(--height)" }}
+    alt={alt}
+    src={src}
+    poster={poster}
+    shadow-intensity="1"
+    camera-controls
+    touch-action="pan-y"
+  ></model-viewer>
+</div>
+
+<style>
+  .model-viewer__container {
+    --height: 300px;
+    display: contents;
+  }
+
+  @container --blog-content-width (min-width: 500px) {
+    .model-viewer__container {
+      --height: 400px;
+    }
+  }
+
+  @container --blog-content-width (min-width: 650px) {
+    .model-viewer__container {
+      --height: 500px;
+    }
+  }
+
+  @container --blog-content-width (min-width: 800px) {
+    .model-viewer__container {
+      --height: 600px;
+    }
+  }
+</style>
