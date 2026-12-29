@@ -1,26 +1,108 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<hgroup>
-				<h1>Toward</h1>
-				<p>A spin off site from <a href="https://www.designward.io" target="_blank">Designward</a> exploring what I'm working toward next.</p>
-			</hgroup>
-			<p>
-				This page is under construction. There will be stuff sooner rather than later. I promise!
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<BaseLayout>
+  <article>
+    <section>
+      <hgroup class="hero-header">
+        <h1 class="hero">Toward...</h1>
+        <p class="hero-header__lede style-h3 text-pretty">
+          <em>An aspirational project seeking a sense of intentionality in my future work</em>
+        </p>
+      </hgroup>
+      <p class="hero-header__prose style-h3 text-pretty">
+        Rather than continuing to drift with current of time, letting the inertia of past choices guide me,{" "}
+        <span class="font-serif">Toward</span> is a project seeking a more intentional approach. It attempts to balance
+        curated interests with unguided exploration.
+      </p>
+      <div class="links">
+        <!-- <a href="/projects" class="arrow">
+          Ongoing projects
+        </a> -->
+        <a href="/writing" class="arrow xl">
+          Writings & musings
+        </a>
+        <a href="https://www.designward.io" class="arrow xl" target="_blank">
+          Portfolio
+        </a>
+      </div>
+    </section>
+    <section>
+      <h2>Why this project?</h2>
+      <p>
+        <a href="./writing/moving-on/">I wrote more on this here but</a> , in short, I never really meant to get into
+        design engineering, not specifically anyways. It sort of just worked out that way. I wanted to experience life
+        at a "big tech" company and this discipline made the most sense. Inertia kept me around - the coding was fun
+        enough, the problems complex enough, and the compensation & lifestyle of big corporate work so much above what I
+        got before that I took another job too. Now, the better part of a decade into my career in tech, I'm wondering
+        if this path has run its course.
+      </p>
+      <p>
+        I still enjoy technology and software development. Coding is fun! Creating technological and/or computational
+        solutions is fun! Some of my favorite career moments have been when design intention aligns perfectly with a
+        code solution born of deeply understanding a library or API. That sense of joy and accomplishment is being
+        actively stripped from software development work now. Process has given way to artifact. Cognition has given way
+        to... a shrug, I guess?
+      </p>
+      <p>
+        And so the spell is broken. The inertia remains but in a much diminished state. Diminished enough that I must
+        ask "what's next?" And actively seek to answer that question.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    --typical-spacing: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8rem;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--typical-spacing);
+  }
+
+  .hero-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero-header__prose {
+    line-height: 135%;
+  }
+
+  @container --toward-main (min-width: 700px) {
+    --typical-spacing: 1.25rem;
+
+    section {
+      gap: var(--typical-spacing);
+    }
+
+    .hero-header {
+      gap: 0.75rem;
+    }
+  }
+
+  section:has(.hero) {
+    margin-top: var(--hero-top-gap);
+  }
+
+  section:nth-child(2) {
+    gap: var(--typical-spacing);
+    max-width: 800px;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+</style>

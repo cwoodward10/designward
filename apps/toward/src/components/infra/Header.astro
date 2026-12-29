@@ -1,0 +1,107 @@
+---
+import { SITE_TITLE } from "../../consts";
+import HeaderLink from "./HeaderLink.astro";
+
+const { hideHeader = false } = Astro.props;
+
+const navItems: { name: string; slug: string }[] = [
+  { name: "Home", slug: "/" },
+  { name: "Writing", slug: "/writing" },
+];
+---
+
+<script>
+  const showShadowTolerance = 8;
+  const shadowClass = "toward-header--shadow";
+  const hideClass = "toward-header--hide";
+
+  const header = document.getElementById("toward-header");
+  const hideHeader = header?.getAttribute("data-hide-header") === "true";
+
+  let currentScroll = window.scrollY;
+
+  if (currentScroll > showShadowTolerance) {
+    header?.classList.toggle(shadowClass, true);
+  }
+
+  window.addEventListener("scroll", (e) => {
+    const newScroll = window.scrollY;
+    if (newScroll > showShadowTolerance) {
+      header?.classList.toggle(shadowClass, true);
+    } else {
+      header?.classList.toggle(shadowClass, false);
+    }
+
+    if (hideHeader && newScroll > currentScroll) {
+      header?.classList.toggle(hideClass, true);
+    } else {
+      header?.classList.toggle(hideClass, false);
+    }
+
+    currentScroll = newScroll;
+  });
+</script>
+
+<header id="toward-header" data-hide-header={hideHeader}>
+  <div id="toward-logo">
+    <a href="/">{SITE_TITLE}</a>
+  </div>
+  <nav class="toward-header__nav">
+    <ul>
+      {navItems.map((item) => (
+        <li>
+          <HeaderLink href={item.slug}>{item.name}</HeaderLink>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  #toward-header {
+    background-color: var(--color-background);
+    display: flex;
+    justify-content: space-between;
+    height: var(--height-header);
+    margin: 0;
+    padding: 0 1em;
+    position: sticky;
+    top: 0;
+    transition: translate 200ms ease-in-out;
+    width: 100%;
+    z-index: 10;
+
+    &.toward-header--shadow {
+      box-shadow: var(--shadow-standard);
+    }
+
+    &.toward-header--hide {
+      translate: 0 calc(-1 * var(--height-header));
+    }
+  }
+
+  #toward-logo {
+    align-items: center;
+    display: flex;
+
+    a {
+      color: var(--color-text);
+      font-family: var(--font-accent);
+      font-weight: 500;
+      font-size: var(--step-1);
+      text-decoration: none;
+    }
+  }
+
+  nav.toward-header__nav {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+
+    ul,
+    li {
+      display: contents;
+    }
+  }
+</style>

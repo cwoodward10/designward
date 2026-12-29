@@ -1,0 +1,127 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+
+import FormattedDate from "../../components/FormattedDate.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("writing")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const imageSize = 200;
+---
+
+<BaseLayout>
+  <div class="blog-base" style={`--size: ${imageSize}px;`}>
+    <hgroup>
+      <h1>Writings & Musings</h1>
+      <p>
+        A series of things that I'm currently thinking about or doing. Not all of these might be fully refined essays
+        but I'll do my best with spell and grammar checking.
+      </p>
+    </hgroup>
+    <section>
+      <ul>
+        {posts.map((post) => (
+          <li class="blog-list-item">
+            {post.data.heroImage && (
+              <Image
+                class="blog-list-item__image"
+                height={imageSize}
+                width={imageSize}
+                src={post.data.heroImage}
+                alt={`${post.data.title} - ${post.data.heroAlt}`}
+              />
+            )}
+            <div class="blog-list-item__content-container">
+              <div class="blog-list-item__content">
+                <p class="blog-list-item__date">
+                  <FormattedDate date={post.data.pubDate} />
+                </p>
+                <h2 class="blog-list-item__title style-h3">{post.data.title}</h2>
+                <p>{post.data.description}</p>
+              </div>
+              <a href={`/writing/${post.id}/`} class="arrow blog-list-item__link">
+                Read post
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-base {
+    container-name: --blog-base;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--gap-standard));
+    margin: auto;
+    padding-top: var(--hero-top-gap);
+    max-width: 844px;
+  }
+
+  ul {
+    --gap: calc(1.25 * var(--gap-standard));
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  @container --blog-base (min-width: 600px) {
+    ul {
+      --gap: calc(2 * var(--gap-standard));
+    }
+  }
+
+  .blog-list-item {
+    border-bottom: var(--color-gray) 1px solid;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    position: relative;
+    padding-bottom: var(--gap);
+
+    &:last-of-type {
+      border-bottom: none;
+    }
+  }
+
+  .blog-list-item__image {
+    aspect-ratio: 1;
+    content-visibility: hidden;
+    display: none;
+    flex-shrink: 0;
+    height: var(--size);
+    object-fit: cover;
+    overflow: hidden;
+    width: var(--size);
+  }
+  @container --blog-base (min-width: 600px) {
+    .blog-list-item__image {
+      display: block;
+      content-visibility: auto;
+    }
+  }
+
+  .blog-list-item__content-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .blog-list-item__date {
+    font-size: var(--step--2);
+  }
+
+  .blog-list-item__link::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+</style>
