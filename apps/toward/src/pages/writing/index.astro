@@ -21,7 +21,7 @@ const imageSize = 200;
     </hgroup>
     <section>
       <ul>
-        {posts.map((post) => (
+        {posts.map((post, i) => (
           <li class="blog-list-item">
             {post.data.heroImage && (
               <Image
@@ -30,6 +30,7 @@ const imageSize = 200;
                 width={imageSize}
                 src={post.data.heroImage}
                 alt={`${post.data.title} - ${post.data.heroAlt}`}
+                loading={i < 2 ? "eager" : "lazy"}
               />
             )}
             <div class="blog-list-item__content-container">
