@@ -2,15 +2,19 @@
 import BaseHead from "../components/infra/BaseHead.astro";
 import Footer from "../components/infra/Footer.astro";
 import Header from "../components/infra/Header.astro";
+
+import Analytics from "@vercel/analytics/astro";
+
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 
-const { title = SITE_TITLE, description = SITE_DESCRIPTION, hideHeader = false } = Astro.props;
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, hideHeader = false, analytics = true } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} />
+    {analytics && <Analytics />}
     <slot name="header" />
   </head>
   <body>

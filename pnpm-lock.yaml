@@ -85,6 +85,9 @@ importers:
       '@astrojs/vercel':
         specifier: ^12.0.0
         version: 12.0.0(astro@7.4.14(@types/node@26.6.11)(@vercel/functions@3.12.2)(esbuild@0.27.7)(sass@1.108.2)(yaml@2.9.1))(rollup@4.70.0)(supports-color@7.2.0)(svelte@5.60.2(@typescript-eslint/types@8.75.0))
+      '@vercel/analytics':
+        specifier: ^1.6.1
+        version: 1.6.1(svelte@5.60.2(@typescript-eslint/types@8.75.0))
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@26.6.11)(@vercel/functions@3.12.2)(esbuild@0.27.7)(sass@1.108.2)(yaml@2.9.1)
